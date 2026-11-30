@@ -5,7 +5,7 @@
 ## สิ่งที่เพิ่ม
 
 - ขั้นตั้งค่าการตรวจ มีรูปแบบการเชื่อมต่อ ชื่อโมเดล และเวลารอ สำหรับทั้ง JavaScript และ AngularJS
-- Gemini API เดิมใช้ `GEMINI_API_KEY` และยังอ้างอิง Action รุ่นเดิม `aa02584e5fe1b41af88b6a2091302484920e2915` เพื่อลดผลกระทบต่อผู้ใช้เดิม
+- Gemini API เดิมใช้ `GEMINI_API_KEY` และอ้างอิง Action tag `v1.3`
 - AI API อื่นใช้รูปแบบ OpenAI-compatible Chat Completions: กรอก HTTPS URL แบบเต็ม ชื่อโมเดล และบันทึก `AI_API_KEY`
 - ไม่จำกัดรายชื่อโมเดล ไม่โหลดรายการโมเดล และไม่สลับโมเดลอัตโนมัติ
 - API URL และชื่อโมเดลอยู่ใน workflow จึงต้องไม่มีข้อมูลลับ ส่วน key ส่งแบบเข้ารหัสไป GitHub Secrets
@@ -14,7 +14,7 @@
 ## ก่อนทดลองบน GitHub
 
 1. เผยแพร่ commit ของ Action รุ่นใหม่ตาม `flexibleEngineRef` ใน `src/lib/config.ts` ไปยัง repository `test-github-marketplace` ให้เข้าถึงได้บน GitHub โดยต้องมีทั้ง source และ `dist/index.js` ที่ build แล้ว
-   เว็บอ้างอิง Action ผ่าน tag `v1.2.1` ซึ่งต้องมีอยู่ใน repository และชี้ไปยังรุ่นที่มี source กับ `dist/index.js` ที่ build แล้ว หากปล่อย tag รุ่นใหม่ ให้เปลี่ยน `engineRef` ใน `src/lib/config.ts` ให้ตรงกับ tag ใหม่และทดสอบเว็บอีกครั้ง
+   เว็บอ้างอิง Action ผ่าน tag `v1.3` ซึ่งต้องมีอยู่ใน repository และชี้ไปยังรุ่นที่มี source กับ `dist/index.js` ที่ build แล้ว หากปล่อย tag รุ่นใหม่ ให้เปลี่ยน `engineRef` ใน `src/lib/config.ts` ให้ตรงกับ tag ใหม่และทดสอบเว็บอีกครั้ง
 2. หากยังไม่เผยแพร่ เว็บจะหยุดที่ตรวจความพร้อมและแจ้งว่าไม่สามารถยืนยัน Action รุ่นใหม่ได้ จะไม่สร้าง PR ที่อ้างอิง commit ที่ยังไม่มีบน GitHub
 3. ตั้งค่า GitHub App/env และสิทธิ์ตาม README เดิม ใช้ repository สำหรับทดลองก่อน
 4. ไม่ต้องเปลี่ยน workflow ของ repo เดิมทั้งหมดในครั้งเดียว เปลี่ยนเฉพาะ repo ทดลองผ่าน PR ก่อน
