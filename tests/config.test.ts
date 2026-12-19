@@ -73,7 +73,7 @@ test('rejects missing Sonar config and newline injection', () => {
 });
 test('preview is pinned and guards fork secrets', () => {
   const workflow = installationFiles(defaultSettings)['.github/workflows/quality-gate.yml'];
-  assert.match(workflow, /marketplace@codex\/pr-comments/);
+  assert.match(workflow, /marketplace@v\d+\.\d+\.\d+\n/);
   assert.ok(workflow.includes('github.event.pull_request.head.repo.full_name == github.repository'));
   assert.ok(workflow.includes('${{ secrets.GEMINI_API_KEY }}'));
   assert.ok(workflow.includes('pull_request_target'));

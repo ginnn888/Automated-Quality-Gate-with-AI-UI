@@ -161,7 +161,7 @@ AngularJS ยังต้องมี dependencies ของแอปและ r
 
 | รูปแบบ | สิ่งที่กรอก | Repository secret |
 | --- | --- | --- |
-| Gemini API | ชื่อโมเดล; ค่าเริ่มต้นในโค้ดคือ `gemini-3.1-flash-lite` | `GEMINI_API_KEY` |
+| Gemini API | ชื่อโมเดล; ค่าเริ่มต้นในโค้ดคือ `gemini-3.5-flash-lite` | `GEMINI_API_KEY` |
 | OpenAI-compatible | ชื่อโมเดลและ HTTPS Chat Completions URL แบบเต็ม | `AI_API_KEY` |
 | SonarCloud สำหรับ JavaScript / AngularJS | Organization และ Project key | `SONAR_TOKEN` |
 
