@@ -18,7 +18,7 @@ test('legacy browser timeout values are ignored and never reach the workflow', (
 });
 
 test('JavaScript forwards arbitrary model, exact URL and secret reference, retaining PR guards', () => {
-  assert.match(flexibleEngineRef, /@codex\/pr-comments$/);
+  assert.match(flexibleEngineRef, /@v\d+\.\d+\.\d+$/);
   const workflow = parse(installationFiles(custom)['.github/workflows/quality-gate.yml']);
   const step = workflow.jobs.generate.steps.find((s: { uses?: string }) => s.uses === flexibleEngineRef);
   assert.equal(step.with.ai_provider, 'openai-compatible');
@@ -91,4 +91,12 @@ test('generic AI key is sealed into AI_API_KEY without returning plaintext', asy
   const result = await saveRepositorySecret(api, { repository: 'user/app', name: 'AI_API_KEY', value });
   assert.equal(sodium.to_string(sodium.crypto_box_seal_open(sodium.from_base64(encrypted, sodium.base64_variants.ORIGINAL), pair.publicKey, pair.privateKey)), value);
   assert.ok(!JSON.stringify(result).includes(value));
+});
+
+test('default Gemini model and pinned Action version', () => {
+  assert.equal(defaultSettings.geminiModel, 'gemini-3.5-flash-lite');
+  assert.equal(settingsSchema.parse({ coverage: 80, sonar: false, projectKey: '', organization: '' }).geminiModel, 'gemini-3.5-flash-lite');
+  assert.equal(engineRef, 'NonnaritRammaneekultawat-6609650459/test-github-marketplace@v1.3.5');
+  const workflow = parse(installationFiles(defaultSettings)['.github/workflows/quality-gate.yml']);
+  assert.equal(workflow.jobs.generate.steps[0].with.gemini_model, 'gemini-3.5-flash-lite');
 });

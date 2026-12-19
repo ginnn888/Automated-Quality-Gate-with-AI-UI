@@ -5,7 +5,7 @@ export const settingsSchema = z.object({
   projectType: z.enum(['javascript', 'angularjs']).default('javascript'),
   aiProvider: z.enum(['gemini', 'openai-compatible']).default('gemini'),
   aiApiUrl: z.string().max(2000).default(''),
-  geminiModel: z.string().trim().min(1).max(200).regex(/^[^\s\x00-\x1f\x7f]+$/).refine(v => !v.includes('${{'), 'Model names cannot contain workflow expressions.').default('gemini-3.1-flash-lite'),
+  geminiModel: z.string().trim().min(1).max(200).regex(/^[^\s\x00-\x1f\x7f]+$/).refine(v => !v.includes('${{'), 'Model names cannot contain workflow expressions.').default('gemini-3.5-flash-lite'),
   coverage: z.number().int().min(1).max(100),
   sonar: z.boolean(),
   projectKey: z.string().max(200).regex(/^[a-zA-Z0-9_.:-]*$/),
@@ -19,8 +19,8 @@ function validApiUrl(value: string) {
   } catch { return false; }
 }
 export type Settings = z.infer<typeof settingsSchema>;
-export const defaultSettings: Settings = { projectType: 'javascript', aiProvider: 'gemini', aiApiUrl: '', geminiModel: 'gemini-3.1-flash-lite', coverage: 80, sonar: false, projectKey: '', organization: '' };
-export const engineRef = 'NonnaritRammaneekultawat-6609650459/test-github-marketplace@v1.3.4';
+export const defaultSettings: Settings = { projectType: 'javascript', aiProvider: 'gemini', aiApiUrl: '', geminiModel: 'gemini-3.5-flash-lite', coverage: 80, sonar: false, projectKey: '', organization: '' };
+export const engineRef = 'NonnaritRammaneekultawat-6609650459/test-github-marketplace@v1.3.5';
 // Local integration branch. Installation verifies the ref exists on GitHub before creating a PR.
 export const flexibleEngineRef = engineRef;
 export const aiSecretName = (settings: Settings) => settings.aiProvider === 'openai-compatible' ? 'AI_API_KEY' as const : 'GEMINI_API_KEY' as const;
