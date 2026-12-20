@@ -5,22 +5,22 @@
 ## Directory Tree
 
 ```text
-├── README.md                               # คู่มือการใช้งาน
+├── docs/                               # เอกสารและภาพประกอบ
+├── src/
+│   ├── app/                            # หน้าเว็บและ API routes
+│   ├── components/                     # ส่วนประกอบและแบบฟอร์มของ UI
+│   └── lib/                            # GitHub, session, config และการติดตั้ง
+├── tests/                              # Tests ของ Web UI
+├── package.json
+│ 
 ├── final_reports                           # รายงานฉบับสมบูรณ์เเละบทคัดย่อ
 │   ├── 69-1_CS403_68-2_21_ssr-s2
 │   ├── final_reports/69-1_CS403_68-2_21_ssr-s2_abstract_th.txt
 │   ├── 69-1_CS403_68-2_21_ssr-s2I_abstract_en
-│
 ├── Demo                                    # ตัวอย่างการติดตั้งเเละใช้ระบบ
 │   ├── 69-1_CS403_68-2_21_ssr-s2_demo_link.txt
-├── Automated-Code-Quality-Gate-with-AI-UI/ # Web UI และ API ด้วย Next.js
-│   ├── docs/                               # เอกสารและภาพประกอบ
-│   ├── src/
-│   │   ├── app/                            # หน้าเว็บและ API routes
-│   │   ├── components/                     # ส่วนประกอบและแบบฟอร์มของ UI
-│   │   └── lib/                            # GitHub, session, config และการติดตั้ง
-│   ├── tests/                              # Tests ของ Web UI
-│   ├── package.json
+├── README.md                               # คู่มือการใช้งาน
+
 ```
 
 ## ซอฟต์แวร์และบัญชีที่จำเป็น
