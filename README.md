@@ -19,6 +19,7 @@
 │   ├── 69-1_CS403_68-2_21_ssr-s2I_abstract_en
 ├── Demo                                    # ตัวอย่างการติดตั้งเเละใช้ระบบ
 │   ├── 69-1_CS403_68-2_21_ssr-s2_demo_link.txt
+├   ├── Example files for demo.zip          # ตัวอย่างไฟล์jsเเละspecเพื่อใช้ทดสอบระบบ
 ├── README.md                               # คู่มือการใช้งาน
 
 ```
@@ -115,7 +116,8 @@ npm run dev
 
 ก่อนติดตั้ง Quality Gate ให้เตรียม *private* repository ของโปรเจกต์ดังนี้:
 
-- ไฟล์ JavaScript ที่ต้องการตรวจสอบให้วางไว้ใต้โฟลเดอร์ `src/` เช่น `src/math.js` 
+
+- ไฟล์ JavaScript ที่ต้องการตรวจสอบให้วางไว้ใต้โฟลเดอร์ `src/` เช่น `src/math.js` (สามารถดาวน์โหลดไฟล์ตัวอย่างได้จากไฟล์ zip ที่ folder Demo)
 
 ### เตรียม spec ให้ AI ใช้สร้าง tests (optional)
 
